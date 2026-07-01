@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign In</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <form class="login-card" action="#" method="post">
+        <div class="brand">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4" fill="#fff" opacity="0.06"/>
+                <path d="M7 12h10M7 8h10M7 16h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            </svg>
+            <span>MyApp</span>
+        </div>
+
+        <h2>Welcome back</h2>
+
+        <div class="field">
+            <input type="email" id="email" name="email" placeholder=" " required>
+            <label for="email">Email</label>
+            <small class="error" id="email-error" aria-live="polite"></small>
+        </div>
+
+        <div class="field pw-field">
+            <input type="password" id="password" name="password" placeholder=" " required aria-describedby="pw-help">
+            <label for="password">Password</label>
+            <button type="button" class="toggle-pw" aria-label="Show password" title="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <small class="error" id="password-error" aria-live="polite"></small>
+        </div>
+
+        <div class="options">
+            <label class="remember"><input type="checkbox" name="remember"> Remember me</label>
+            <a href="#" class="forgot">Forgot?</a>
+        </div>
+
+        <button type="submit" class="btn">Sign In</button>
+
+        <p class="signup">New here? <a href="#">Create account</a></p>
+</form>
+
+    <script>
+        (function(){
+            /* Password toggle */
+            const btn = document.querySelector('.toggle-pw');
+            const pw = document.getElementById('password');
+            const eye = {
+                show: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                hide: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6 0-10-7-10-7 .954-1.78 2.303-3.374 3.94-4.65" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 1l22 22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            };
+            if(btn){
+                btn.addEventListener('click', function(){
+                    if(pw.type === 'password'){
+                        pw.type = 'text';
+                        btn.setAttribute('aria-label','Hide password');
+                        btn.innerHTML = eye.hide;
+                    } else {
+                        pw.type = 'password';
+                        btn.setAttribute('aria-label','Show password');
+                        btn.innerHTML = eye.show;
+                    }
+                    pw.focus();
+                });
+            }
+
+            /* Validation */
+            const form = document.querySelector('.login-card');
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('email-error');
+            const passwordError = document.getElementById('password-error');
+
+            function validateEmail(value){
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(value);
+            }
+
+            function validatePassword(value){
+                // Minimum 8 chars, at least one uppercase, one number
+                const re = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+                return re.test(value);
+            }
+
+            function showError(fieldEl){
+                fieldEl.classList.add('invalid');
+                fieldEl.setAttribute('aria-invalid','true');
+            }
+
+            function clearError(fieldEl){
+                fieldEl.classList.remove('invalid');
+                fieldEl.removeAttribute('aria-invalid');
+            }
+
+            email.addEventListener('input', function(){
+                if(!email.value) { emailError.textContent = '' ; clearError(email); return }
+                if(!validateEmail(email.value)){
+                    emailError.textContent = 'Enter a valid email address.';
+                    showError(email);
+                } else {
+                    emailError.textContent = '';
+                    clearError(email);
+                }
+            });
+
+            pw.addEventListener('input', function(){
+                if(!pw.value){ passwordError.textContent = ''; clearError(pw); return }
+                if(!validatePassword(pw.value)){
+                    passwordError.textContent = 'Password must be 8+ chars, include an uppercase letter and a number.';
+                    showError(pw);
+                } else {
+                    passwordError.textContent = '';
+                    clearError(pw);
+                }
+            });
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                let valid = true;
+                if(!validateEmail(email.value)){
+                    emailError.textContent = 'Enter a valid email address.';
+                    showError(email);
+                    valid = false;
+                }
+                if(!validatePassword(pw.value)){
+                    passwordError.textContent = 'Password must be 8+ chars, include an uppercase letter and a number.';
+                    showError(pw);
+                    valid = false;
+                }
+
+                if(valid){
+                    // Demo: show simple success message
+                    const prev = form.querySelector('.form-status');
+                    if(prev) prev.remove();
+                    const status = document.createElement('div');
+                    status.className = 'form-status';
+                    status.setAttribute('role','status');
+                    status.textContent = 'Signed in — demo only.';
+                    form.insertBefore(status, form.querySelector('.btn'));
+                    setTimeout(()=>{ status.remove(); }, 2500);
+                    // In real app, submit to server: form.submit();
+                }
+            });
+        })();
+    </script>
+</div>
+
+</body>
+</html>

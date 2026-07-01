@@ -1,0 +1,61 @@
+:root{
+  --bg1: #0f172a;
+  --accent1: #6a11cb;
+  --accent2: #2575fc;
+  --card-bg: rgba(255,255,255,0.04);
+  --muted: rgba(255,255,255,0.75);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  -webkit-font-smoothing:antialiased;color:#fff;
+}
+
+.login-wrapper{width:100%;max-width:420px;padding:28px}
+
+.login-card{
+  width:100%;background:var(--card-bg);border-radius:14px;padding:28px;box-shadow:0 8px 30px rgba(10,12,20,0.4);
+  border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(8px);
+}
+
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brand svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,0.25))}
+.brand span{font-weight:700;font-size:18px;letter-spacing:0.2px}
+
+.login-card h2{font-size:20px;margin:6px 0 18px;color:var(--muted);font-weight:600}
+
+.field{position:relative;margin-bottom:16px}
+.field input{
+  width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.02);color:#fff;font-size:15px;transition:box-shadow .18s,border-color .18s
+}
+.field input::placeholder{color:transparent}
+.field label{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.75);pointer-events:none;transition:all .18s ease;font-size:14px}
+.field input:focus{outline:none;border-color:rgba(255,255,255,0.18);box-shadow:0 6px 18px rgba(0,0,0,0.25) inset}
+.field input:focus + label,.field input:not(:placeholder-shown) + label{top:8px;transform:none;font-size:12px;color:#fff}
+
+.pw-field{position:relative}
+.toggle-pw{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:none;padding:6px;border-radius:8px;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.toggle-pw:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:2px}
+.toggle-pw svg{display:block}
+
+/* Error states */
+.error{display:block;margin-top:8px;color:#ffb4b4;font-size:13px;min-height:18px}
+.invalid{box-shadow:0 0 0 3px rgba(255,80,80,0.06) inset;border-color:rgba(255,80,80,0.6) !important}
+.form-status{background:rgba(255,255,255,0.03);padding:8px;border-radius:8px;margin-bottom:10px;color:#dff0d8}
+
+.options{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:rgba(255,255,255,0.8);font-size:14px}
+.options .remember input{margin-right:8px}
+.options a{color:#fff;text-decoration:none;opacity:0.9}
+
+.btn{width:100%;padding:12px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(37,117,252,0.18)}
+.btn:hover{transform:translateY(-1px);transition:transform .12s}
+
+.signup{text-align:center;margin-top:14px;color:rgba(255,255,255,0.85);font-size:14px}
+.signup a{color:#fff;text-decoration:underline}
+
+@media (max-width:420px){.login-wrapper{padding:18px}.login-card{padding:20px}}
